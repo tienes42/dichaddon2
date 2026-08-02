@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dịch Addon Việt Hóa — Tienes Gaming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#141912;
+    --surface:#1d2418;
+    --surface-2:#252f1e;
+    --line:#37452c;
+    --text:#eef1e8;
+    --muted:#93a184;
+    --accent:#6fcf5b;
+    --accent-dark:#4c9e3d;
+    --gold:#e2b93b;
+    --danger:#e0655a;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 20% -10%, #26331d 0%, transparent 45%),
+      radial-gradient(circle at 100% 0%, #202a17 0%, transparent 40%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter', system-ui, sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 16px;
+  }
+  .wrap{ width:100%; max-width:560px; }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 10px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{ content:"⛏"; }
+  h1{
+    font-family:'Press Start 2P', monospace;
+    font-size:22px;
+    line-height:1.5;
+    margin:0 0 8px;
+    color:#fff;
+    text-shadow:2px 2px 0 #000;
+  }
+  p.lede{ color:var(--muted); margin:0 0 28px; line-height:1.6; font-size:15px; }
+
+  .card{
+    background:var(--surface);
+    border:2px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:0 10px 0 rgba(0,0,0,.25), 0 20px 40px rgba(0,0,0,.35);
+    padding:28px;
+  }
+
+  .flash{
+    background:#3a2018;
+    border:1px solid var(--danger);
+    color:#ffd7d0;
+    padding:12px 14px;
+    border-radius:8px;
+    font-size:14px;
+    margin-bottom:18px;
+  }
+
+  .dropzone{
+    border:3px dashed #465239;
+    border-radius:8px;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.015) 0 10px, transparent 10px 20px),
+      var(--surface-2);
+    padding:36px 20px;
+    text-align:center;
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease, transform .1s ease;
+    position:relative;
+  }
+  .dropzone.drag{
+    border-color:var(--accent);
+    background:#26331d;
+    transform:scale(1.01);
+  }
+  .dropzone .slot-icon{
+    width:56px; height:56px;
+    margin:0 auto 14px;
+    border:2px solid var(--line);
+    border-radius:6px;
+    background:#171d12;
+    display:flex; align-items:center; justify-content:center;
+    font-size:26px;
+  }
+  .dropzone .main-text{ font-weight:600; font-size:15px; }
+  .dropzone .sub-text{ color:var(--muted); font-size:13px; margin-top:6px; }
+  .dropzone input[type=file]{
+    position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%;
+  }
+  #filename-preview{
+    margin-top:14px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--gold);
+    display:none;
+    word-break:break-all;
+  }
+
+  .exts{
+    display:flex; flex-wrap:wrap; gap:6px;
+    margin-top:16px;
+  }
+  .exts span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    background:#171d12;
+    border:1px solid var(--line);
+    color:var(--muted);
+    padding:3px 8px;
+    border-radius:4px;
+  }
+
+  button.submit{
+    width:100%;
+    margin-top:22px;
+    padding:14px 16px;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:.03em;
+    color:#0e1509;
+    background:var(--accent);
+    border:none;
+    border-bottom:4px solid var(--accent-dark);
+    border-radius:6px;
+    cursor:pointer;
+    transition:transform .08s ease, filter .15s ease;
+  }
+  button.submit:hover{ filter:brightness(1.08); }
+  button.submit:active{ transform:translateY(2px); border-bottom-width:2px; }
+  button.submit:disabled{ opacity:.5; cursor:not-allowed; }
+
+  .footnote{
+    margin-top:22px;
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.6;
+  }
+  .footnote b{ color:var(--text); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="eyebrow">Tienes Gaming</p>
+    <h1>Dịch Addon<br>Việt Hóa</h1>
+    <p class="lede">Thả file addon Minecraft Bedrock vào đây — mình dịch tự động toàn bộ tên, mô tả, hội thoại, tin nhắn trong game sang tiếng Việt và trả file về cho m tải.</p>
+
+    <div class="card">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          {% for m in messages %}
+            <div class="flash">{{ m }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form action="{{ url_for('translate') }}" method="post" enctype="multipart/form-data" id="upload-form">
+        <label class="dropzone" id="dropzone">
+          <div class="slot-icon">📦</div>
+          <div class="main-text">Kéo thả file vào đây, hoặc bấm để chọn</div>
+          <div class="sub-text">1 file mỗi lần — tối đa 80MB</div>
+          <input type="file" name="addon_file" id="file-input" required
+                 accept="{{ accepted_extensions | join(',') }}">
+        </label>
+        <div id="filename-preview"></div>
+
+        <div class="exts">
+          {% for ext in accepted_extensions %}
+            <span>{{ ext }}</span>
+          {% endfor %}
+        </div>
+
+        <button type="submit" class="submit" id="submit-btn">Dịch sang Tiếng Việt →</button>
+      </form>
+
+      <p class="footnote">
+        Hỗ trợ addon lồng nhiều addon con (modpack) và world template (<b>.mctemplate</b>).
+        Bản dịch tự động bằng máy — tên riêng/thuật ngữ đặc biệt có thể cần chỉnh tay lại cho mượt.
+      </p>
+    </div>
+  </div>
+
+<script>
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('file-input');
+  const preview = document.getElementById('filename-preview');
+  const form = document.getElementById('upload-form');
+  const submitBtn = document.getElementById('submit-btn');
+
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files.length) {
+      preview.textContent = '✓ ' + fileInput.files[0].name;
+      preview.style.display = 'block';
+    }
+  });
+
+  ['dragenter','dragover'].forEach(evt =>
+    dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.add('drag'); })
+  );
+  ['dragleave','drop'].forEach(evt =>
+    dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.remove('drag'); })
+  );
+  dropzone.addEventListener('drop', e => {
+    if (e.dataTransfer.files.length) {
+      fileInput.files = e.dataTransfer.files;
+      fileInput.dispatchEvent(new Event('change'));
+    }
+  });
+
+  form.addEventListener('submit', () => {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Đang tải lên...';
+  });
+</script>
+</body>
+</html>

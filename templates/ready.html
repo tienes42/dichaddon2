@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dịch xong! — Tienes Gaming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#141912; --surface:#1d2418; --line:#37452c;
+    --text:#eef1e8; --muted:#93a184; --accent:#6fcf5b;
+    --accent-dark:#4c9e3d; --gold:#e2b93b; --danger:#e0655a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background:
+      radial-gradient(circle at 20% -10%, #26331d 0%, transparent 45%),
+      var(--bg);
+    color:var(--text); font-family:'Inter', system-ui, sans-serif; padding:32px 16px;
+  }
+  .wrap{ width:100%; max-width:480px; text-align:center; }
+  .card{
+    background:var(--surface); border:2px solid var(--line); border-radius:10px;
+    box-shadow:0 10px 0 rgba(0,0,0,.25), 0 20px 40px rgba(0,0,0,.35);
+    padding:36px 28px;
+  }
+  .chest{ font-size:48px; margin-bottom:10px; }
+  h1{
+    font-family:'Press Start 2P', monospace; font-size:16px; color:#fff;
+    text-shadow:2px 2px 0 #000; margin:0 0 10px; line-height:1.6;
+  }
+  .filename{
+    font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--gold);
+    margin-bottom:22px; word-break:break-all;
+  }
+  a.dl-btn{
+    display:block; width:100%; padding:16px; border-radius:8px;
+    background:var(--accent); color:#0e1509; text-decoration:none;
+    font-family:'JetBrains Mono', monospace; font-weight:700; font-size:14px;
+    border-bottom:4px solid var(--accent-dark);
+    transition:filter .15s ease;
+  }
+  a.dl-btn:hover{ filter:brightness(1.08); }
+  a.dl-btn:active{ transform:translateY(2px); }
+  .steps{
+    margin-top:18px; text-align:left; font-size:12.5px; color:var(--muted); line-height:1.7;
+  }
+  .steps b{ color:var(--text); }
+  .warn-box{
+    background:#3a2018; border:1px solid var(--danger); color:#ffd7d0;
+    padding:12px 14px; border-radius:8px; font-size:12.5px; margin-top:16px; text-align:left;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="chest">🎁</div>
+      <h1>Dịch xong rồi!</h1>
+      <div class="filename">[VietHoa]_{{ original_name }}</div>
+
+      {% if shortlink %}
+        <a class="dl-btn" href="{{ shortlink }}" target="_blank" rel="noopener">Bấm để tải file →</a>
+        <div class="steps">
+          1. Bấm nút trên, làm theo hướng dẫn trên trang hiện ra (chờ đếm giờ / nhập mã)<br>
+          2. Bấm tiếp <b>1 lần nữa</b> ở bước kế tiếp<br>
+          3. File <b>[VietHoa]_{{ original_name }}</b> sẽ tự tải về máy m
+        </div>
+      {% else %}
+        <a class="dl-btn" href="{{ url_for('download', job_id=job_id) }}">Bấm để tải file →</a>
+        {% if shortlink_error %}
+          <div class="warn-box">
+            (Ghi chú riêng cho admin: link rút gọn Link4m lỗi — {{ shortlink_error }} —
+            đang cho tải trực tiếp tạm thời.)
+          </div>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
